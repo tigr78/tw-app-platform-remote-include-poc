@@ -1,0 +1,13 @@
+include:
+  - https://github.com/tigr78/tw-app-platform-remote-include-poc.git#main:inc
+services:
+  web:
+    image: nginx:alpine
+    volumes:
+      - proofdata:/usr/share/nginx/html:ro
+    ports:
+      - "18000:80"
+    expose:
+      - "80"
+volumes:
+  proofdata: {}

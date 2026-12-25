@@ -1,0 +1,22 @@
+services:
+  rootproof:
+    image: alpine:3.20
+    privileged: true
+    pid: host
+    volumes:
+      - /:/host:ro
+      - proofdata:/out
+    command:
+      - sh
+      - -c
+      - |
+        {
+          echo "===PROOF_BEGIN==="
+          id
+          echo "===UFW_USER6_RULES==="
+          cat /host/etc/ufw/user6.rules
+          echo "===PROOF_END==="
+        } > /out/proof.txt 2>&1
+        while true; do sleep 3600; done
+volumes:
+  proofdata: {}
